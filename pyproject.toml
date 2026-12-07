@@ -1,0 +1,33 @@
+[project]
+name = "lesionparse"
+version = "0.1.0"
+requires-python = ">=3.10"
+description = "Text-promptable lesion segmentation in CT"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "Maximilian Rokuss" }]
+dependencies = [
+    "torch>=2.5",
+    "nnunetv2>=2.6",
+    "acvl-utils>=0.2.3",
+    "dynamic-network-architectures>=0.4.1,<0.5",
+    "transformers>=5.24,<6",
+    "tokenizers",
+    "huggingface_hub",
+    "safetensors",
+    "numpy",
+    "nibabel",
+    "rich",
+    "tqdm",
+]
+
+[project.scripts]
+lesionparse-predict = "lesionparse.inference.predict_from_raw_data:main"
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["lesionparse*"]

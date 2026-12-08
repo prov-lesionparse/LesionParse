@@ -136,7 +136,7 @@ The code is licensed under [Apache-2.0](LICENSE). LesionParse is a research mode
 
 For questions, issues, or collaborations, please contact:
 
-📧 maximilian.rokuss@dkfz-heidelberg.de / jevalanarasu@microsoft.com
+📧 maximilian.rokuss@dkfz-heidelberg.de / jeyamariajose7@gmail.com
 
 <br>
 

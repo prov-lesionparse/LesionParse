@@ -84,10 +84,10 @@ LesionParse was trained on fixed request sentences, so **your prompt is placed i
 | Prompt | Request sent to the model | Mask |
 |---|---|---|
 | `liver lesion` | `Segment any liver lesions.` | that finding |
-| `liver` | `Segment any lesions in the liver.` | all lesions of the organ |
+| `liver` | `Examine the liver for lesions.` | all lesions of the organ |
 | `lesions` | `Find all lesions in this scan.` | all lesions in the scan |
 
-The request is printed for every prompt and stored in `ct_answers.json`. Any finding can be asked for. The 311 findings and the organs seen in training are listed in `prompts.json` in the model folder, and a prompt outside this list still runs with a note that names similar trained findings.
+The request is printed for every prompt and stored in `ct_answers.json`. Any finding can be asked for. The 422 findings and the organs seen in training are listed in `prompts.json` in the model folder, and a prompt outside this list still runs with a note that names similar trained findings.
 
 `--free-text` (`free_text=True` in Python) sends your text unchanged. We do not recommend it, because outside the training sentences the model may answer in text without a mask.
 
@@ -128,7 +128,7 @@ If you find our work useful, please consider citing:
 
 ## License and Disclaimer
 
-The code is licensed under [Apache-2.0](LICENSE). LesionParse is a research model. It is not a medical device and must not be used for diagnosis, treatment decisions or any other clinical purpose.
+The code is licensed under [Apache-2.0](LICENSE) and the model weights under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). LesionParse is a research model. It is not a medical device and must not be used for diagnosis, treatment decisions or any other clinical purpose.
 
 ---
 

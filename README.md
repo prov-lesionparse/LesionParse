@@ -12,7 +12,7 @@
   <img src="documentation/assets/LesionParseLogo.png" alt="LesionParse logo" width="60%"/>
 </p>
 
-LesionParse is a **3D vision-language model for lesion segmentation in CT**. Ask for a finding, an organ or the whole scan, and it **answers in text and returns a mask**. It learns from **voxel masks and routine radiology reports** together, so it learns what a lesion is alongside where it is. This repository contains the official inference code of our paper.
+LesionParse is a **3D vision-language model for semantic lesion segmentation in CT**. Ask for a type of finding, an organ or the whole scan, and it **answers in text and returns one mask with all matching lesions**. It learns from **voxel masks and routine radiology reports** together, so it learns what a lesion is alongside where it is. This repository contains the official inference code of our paper.
 
 > **Authors**: Maximilian Rokuss, Jeya Maria Jose Valanarasu, Naoto Usuyama, Juan Manuel Zambrano Chaves, Theodore Zhengde Zhao, Reuben Tan, Cliff Wong, Jaspreet Bagga, Guanghui Qin, Sheng Zhang, Wen-wai Yim, Sam Preston, Alejandro Lozano, Yannick Kirchhoff, Carlo Bifulco, Rom Leidner, Mu Wei, Jianfeng Gao, Klaus Maier-Hein, Tristan Naumann, Hoifung Poon  
 > **Paper**: [![arXiv](https://img.shields.io/badge/arXiv-XXXX.XXXXX-B31B1B.svg)](https://arxiv.org/abs/XXXX.XXXXX)
@@ -83,8 +83,8 @@ LesionParse was trained on fixed request sentences, so **your prompt is placed i
 
 | Prompt | Request sent to the model | Mask |
 |---|---|---|
-| `liver lesion` | `Segment any liver lesions.` | that finding |
-| `liver` | `Examine the liver for lesions.` | all lesions of the organ |
+| `liver lesion` | `Segment any liver lesions.` | all liver lesions |
+| `liver` | `Examine the liver for lesions.` | all lesions in the liver |
 | `lesions` | `Find all lesions in this scan.` | all lesions in the scan |
 
 The request is printed for every prompt and stored in `ct_answers.json`. Any finding can be asked for. The 422 findings and the organs seen in training are listed in `prompts.json` in the model folder, and a prompt outside this list still runs with a note that names similar trained findings.
@@ -93,6 +93,7 @@ The request is printed for every prompt and stored in `ct_answers.json`. Any fin
 
 ### Good to know
 
+- **Semantic, not instance segmentation.** Each prompt returns one mask with all lesions that match it. LesionParse does not pick out a single lesion: "the largest liver lesion" or "the 2 cm lesion in segment 7" still returns all liver lesions. It is therefore not made for grounding individual report findings as in ReXGroundingCT. To separate lesions, split the mask into connected components. Lesions that touch stay merged.
 - LesionParse segments lesions, not organs.
 - Give it the whole CT scan in its native spacing. A small crop around a lesion gives poor results.
 - The scan is processed in overlapping windows of 192³ voxels. The model answers for every window and predicts a mask only where its answer ends with `[SEG]`.

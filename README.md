@@ -2,7 +2,7 @@
 
 <div align="center">
 
-[![arXiv](https://img.shields.io/badge/arXiv-XXXX.XXXXX-B31B1B.svg)](https://arxiv.org/abs/XXXX.XXXXX)
+[![arXiv](https://img.shields.io/badge/arXiv-2612.19815-B31B1B.svg)](https://arxiv.org/abs/2612.19815)
 [![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Model-LesionParse-yellow)](https://huggingface.co/prov-lesionparse/LesionParse)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 
@@ -15,7 +15,7 @@
 LesionParse is a **3D vision-language model for semantic lesion segmentation in CT**. Ask for a type of finding, an organ or the whole scan, and it **answers in text and returns one mask with all matching lesions**. It learns from **voxel masks and routine radiology reports** together, so it learns what a lesion is alongside where it is. This repository contains the official inference code of our paper.
 
 > **Authors**: Maximilian Rokuss, Jeya Maria Jose Valanarasu, Naoto Usuyama, Juan Manuel Zambrano Chaves, Theodore Zhengde Zhao, Reuben Tan, Cliff Wong, Jaspreet Bagga, Guanghui Qin, Sheng Zhang, Wen-wai Yim, Sam Preston, Alejandro Lozano, Yannick Kirchhoff, Carlo Bifulco, Rom Leidner, Mu Wei, Jianfeng Gao, Klaus Maier-Hein, Tristan Naumann, Hoifung Poon  
-> **Paper**: [![arXiv](https://img.shields.io/badge/arXiv-XXXX.XXXXX-B31B1B.svg)](https://arxiv.org/abs/XXXX.XXXXX)
+> **Paper**: [![arXiv](https://img.shields.io/badge/arXiv-2612.19815-B31B1B.svg)](https://arxiv.org/abs/2612.19815)
 
 ---
 
@@ -120,7 +120,7 @@ If you find our work useful, please consider citing:
 @article{rokuss2026lesionparse,
       title={LesionParse: Learning 3D Lesion Segmentation from Masks and Routine Radiology Reports through Visual Understanding},
       author={Rokuss, Maximilian and Valanarasu, Jeya Maria Jose and Usuyama, Naoto and Zambrano Chaves, Juan Manuel and Zhao, Theodore Zhengde and Tan, Reuben and Wong, Cliff and Bagga, Jaspreet and Qin, Guanghui and Zhang, Sheng and Yim, Wen-wai and Preston, Sam and Lozano, Alejandro and Kirchhoff, Yannick and Bifulco, Carlo and Leidner, Rom and Wei, Mu and Gao, Jianfeng and Maier-Hein, Klaus and Naumann, Tristan and Poon, Hoifung},
-      journal={arXiv preprint arXiv:XXXX.XXXXX},
+      journal={arXiv preprint arXiv:2612.19815},
       year={2026}
 }
 ```
